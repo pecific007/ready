@@ -169,7 +169,7 @@ summary.file {
 .line-numbers {
     max-width: 3ch;
     display: grid;
-    height: 100dvh;
+    height: max-content;
     padding-top: var(--padding-code);
     padding-left: var(--padding-code);
     padding-right: 5px;
