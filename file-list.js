@@ -8,19 +8,19 @@ export const FileTree = {
         "index.html": {
           type: "file",
           name: "index.html",
-          path: "/pages/index.html",
+          path: "https://pecific007.github.io/pages/index.html",
           language: "html",
         },
         "art.html": {
           type: "file",
           name: "art.html",
-          path: "/pages/art.html",
+          path: "https://pecific007.github.io/pages/art.html",
           language: "html",
         },
         "socials.html": {
           type: "file",
           name: "socials.html",
-          path: "/pages/socials.html",
+          path: "https://pecific007.github.io/pages/socials.html",
           language: "html",
         },
       }
@@ -31,25 +31,25 @@ export const FileTree = {
         "style-general.css": {
           type: "file",
           name: "style-general.css",
-          path: "/css/style-general.css",
+          path: "https://pecific007.github.io/css/style-general.css",
           language: "css",
         },
         "style-index.css": {
           type: "file",
           name: "style-index.css",
-          path: "/css/style-index.css",
+          path: "https://pecific007.github.io/css/style-index.css",
           language: "css",
         },
         "style-art.css": {
           type: "file",
           name: "style-art.css",
-          path: "/css/style-art.css",
+          path: "https://pecific007.github.io/css/style-art.css",
           language: "css",
         },
         "style-socials.css": {
           type: "file",
           name: "style-socials.css",
-          path: "/css/style-socials.css",
+          path: "https://pecific007.github.io/css/style-socials.css",
           language: "css",
         },
       }
@@ -60,25 +60,25 @@ export const FileTree = {
         "main.js": {
           type: "file",
           name: "main.js",
-          path: "/js/main.js",
+          path: "https://pecific007.github.io/js/main.js",
           language: "js",
         },
         "index.js": {
           type: "file",
           name: "index.js",
-          path: "/js/index.js",
+          path: "https://pecific007.github.io/js/index.js",
           language: "js",
         },
         "art.js": {
           type: "file",
           name: "art.js",
-          path: "/js/art.js",
+          path: "https://pecific007.github.io/js/art.js",
           language: "js",
         },
         "socials.js": {
           type: "file",
           name: "socials.js",
-          path: "/js/socials.js",
+          path: "https://pecific007.github.io/js/socials.js",
           language: "js",
         },
       }
