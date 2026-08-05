@@ -127,12 +127,15 @@ summary.file {
 .tabs-container {
     position: sticky;
     top: 0;
+    left:0;
     background-color: var(--bg-color-light);
     padding: .5em;
     height: max-content;
     box-shadow: 0px 2px 5px var(--tab-bar-shadow-color);
     display: flex;
     gap: .5em;
+    overflow: auto;
+    z-index: 100;
 }
 
 .tab {
@@ -169,9 +172,17 @@ summary.file {
     height: 100dvh;
     padding-top: var(--padding-code);
     padding-left: var(--padding-code);
+    padding-right: 5px;
     font-family: monospace;
     color: var(--font-color);
     text-align: right;
+    background-color: var(--bg-color-light);
+
+    position: sticky;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    box-shadow: 2px 0px 15px var(--tab-bar-shadow-color);
 }
 
 .code {

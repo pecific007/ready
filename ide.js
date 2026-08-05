@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', main);
 
 let fileIndex = new Map();
 let opendFiles = new Map();
-let activeTab = null;
+let activeTab = '/welcome.html';
 
 function indexFiles(node) {
   if (node.type == "file") {
@@ -16,10 +16,15 @@ function indexFiles(node) {
 }
 
 async function main() {
-  const { FileTree } = await import('./file-list.js');
+  // const { FileTree } = await import('./file-list.js');
+  const FileTree = await fetch('./file-list.json').then(r => r.json());
   const fileExplorer = document.getElementById("fileExplorer");
   loadFileExplorer(FileTree, fileExplorer);
   document.querySelector(".root").parentElement.open = true; // Opens the root directory automatically.
+  if (opendFiles.length == 0 || document.querySelector('.tabs-container').childNodes.length == 0) {
+    document.querySelector("code").innerHTML = "";
+  }
+  loadWelcomeFile();
   indexFiles(FileTree);
 }
 
@@ -42,14 +47,15 @@ function openFile(node) {
 }
 
 function loadWelcomeFile() {
-
+  loadSourceFile('./welcome.html', "html");
 }
 
 function drawTabs() {
   const tabBar = document.querySelector(".tabs-container");
-  // if (tabBar.childNodes.length == 0) {
-  //   loadWelcomeFile();
-  // }
+  if (opendFiles.size == 0) {
+    loadWelcomeFile();
+    activeTab = null;
+  }
   tabBar.innerHTML = "";
   for (const [path, node] of opendFiles) {
     const btn = document.createElement("button");
