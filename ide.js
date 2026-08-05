@@ -16,7 +16,7 @@ function indexFiles(node) {
 }
 
 async function main() {
-  const { FileTree } = await import('/file-list.js');
+  const { FileTree } = await import('./file-list.js');
   const fileExplorer = document.getElementById("fileExplorer");
   loadFileExplorer(FileTree, fileExplorer);
   document.querySelector(".root").parentElement.open = true; // Opens the root directory automatically.
