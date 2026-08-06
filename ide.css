@@ -167,9 +167,9 @@ summary.file {
     }
 
     .close-tab-button {
-        color: #f47067;
         visibility: hidden;
-        font-size: 1.2em;
+        font-size: 1.5em;
+        font-weight: bold;
         margin-left: .5ch;
     }
 

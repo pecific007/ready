@@ -30,7 +30,6 @@ async function main() {
 }
 
 function showFile(node) {
-  console.log(tabHistory);
   let validPath = fileIndex.has(node.path);
   if (!validPath) return;
   loadSourceFile(node.path, node.language);
@@ -54,6 +53,9 @@ function showFile(node) {
 
 function loadWelcomeFile() {
   loadSourceFile('./welcome.html', "html");
+  document.querySelectorAll('[data-active="true"]').forEach((f) => {
+    f.dataset.active = false;
+  })
 }
 
 function closeFile(e, path) {
@@ -61,11 +63,11 @@ function closeFile(e, path) {
   opendFiles.delete(path);
   tabHistory.pop();
   if (path == activeTab) {
-    console.log("First");
     if (opendFiles.has(tabHistory.at(-1))) {
-      console.log("Second");
       showFile(opendFiles.get(tabHistory.at(-1)));
       return;
+    } else if (opendFiles.has(tabHistory.at(0))) {
+      showFile(opendFiles.get(tabHistory.at(0)));
     }
   }
   drawTabs();
