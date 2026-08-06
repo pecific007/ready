@@ -2,7 +2,8 @@ document.addEventListener('DOMContentLoaded', main);
 
 let fileIndex = new Map();
 let opendFiles = new Map();
-let activeTab = '/welcome.html';
+let tabHistory = [];
+let activeTab = './welcome.html';
 
 function indexFiles(node) {
   if (node.type == "file") {
@@ -28,7 +29,8 @@ async function main() {
   indexFiles(FileTree);
 }
 
-function openFile(node) {
+function showFile(node) {
+  console.log(tabHistory);
   let validPath = fileIndex.has(node.path);
   if (!validPath) return;
   loadSourceFile(node.path, node.language);
@@ -36,6 +38,10 @@ function openFile(node) {
     opendFiles.set(node.path, node);
   }
   activeTab = node.path;
+  if (opendFiles.has(activeTab) && tabHistory.at(-1) !== activeTab) {
+    tabHistory = tabHistory.filter(p => p !== activeTab);
+    tabHistory.push(activeTab);
+  }
   document.querySelectorAll('.file').forEach((f) => {
     if (f.dataset.path == activeTab) {
       f.dataset.active = true;
@@ -50,6 +56,21 @@ function loadWelcomeFile() {
   loadSourceFile('./welcome.html', "html");
 }
 
+function closeFile(e, path) {
+  e.stopPropagation();
+  opendFiles.delete(path);
+  tabHistory.pop();
+  if (path == activeTab) {
+    console.log("First");
+    if (opendFiles.has(tabHistory.at(-1))) {
+      console.log("Second");
+      showFile(opendFiles.get(tabHistory.at(-1)));
+      return;
+    }
+  }
+  drawTabs();
+}
+
 function drawTabs() {
   const tabBar = document.querySelector(".tabs-container");
   if (opendFiles.size == 0) {
@@ -62,10 +83,10 @@ function drawTabs() {
     const closeSpan = document.createElement("span");
     closeSpan.classList.add("close-tab-button");
     closeSpan.innerHTML = "&times;";
+    if (tabHistory.includes(path))
+      closeSpan.dataset.previous = tabHistory.at(-1);
     closeSpan.onclick = (e) => {
-      e.stopPropagation();
-      opendFiles.delete(path);
-      drawTabs();
+      closeFile(e, path);
     }
     if (path == activeTab) {
       btn.dataset.active = true;
@@ -73,11 +94,11 @@ function drawTabs() {
       btn.dataset.active = false;
     }
     btn.classList.add("tab");
-    btn.textContent = `🖹 ${node.name} `;
+    btn.innerHTML = `<img src="./media/file-logo.svg" style="height: 1lh"> ${node.name} `;
     btn.title = node.name;
     btn.dataset.path = path;
     btn.onclick = function () {
-      openFile(node);
+      showFile(node);
     }
     btn.appendChild(closeSpan);
     tabBar.appendChild(btn);
@@ -128,41 +149,12 @@ function loadFileExplorer(node, container, depth=0) {
     const file = document.createElement("button");
     file.classList.add("file");
     file.onclick = function () {
-      openFile(node);
+      showFile(node);
     }
-    file.textContent = `🖹 ${node.name}`;
+    file.innerHTML = `<img src="./media/file-logo.svg" style="height: 1lh"> ${node.name}`;
     file.style.paddingLeft = `${depth * 2}ch`
     file.dataset.active = false;
     file.dataset.path = node.path;
     container.appendChild(file);
   }
-
-  /* will delete later when I'm sure I won't need this.
-
-  for (const [dirName, files] of Object.entries(sourceFiles)) {
-    const details = document.createElement("details");
-    const summary = document.createElement("summary");
-    summary.textContent = dirName;
-    summary.className = "file"
-
-    details.appendChild(summary);
-
-    const div = document.createElement("div");
-    div.className = "files";
-
-    for (const [fileName, path] of Object.entries(files)) {
-      const button = document.createElement("button");
-      button.className = "file";
-      button.textContent = `🖹 ${fileName}`;
-      button.dataset.name = fileName;
-      button.dataset.path = path;
-      button.dataset.open = false;
-      button.dataset.current = false;
-      div.appendChild(button);
-    }
-
-    details.appendChild(div);
-
-    fileExplorer.appendChild(details);
-    } */
 }
