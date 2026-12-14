@@ -5,3 +5,5 @@
 
 > [!WARNING]
 > Still in development.
+
+Live on github pages: https://pecific007.github.io/ready
